@@ -1,0 +1,79 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(11, 61, 145, 0.95);
+  padding: 10px 30px;
+  color: white;
+  position: fixed; /* keep navbar fixed at top */
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 10px 30px;
+  max-width: calc(100% - 40px);
+}
+
+.logo-container {
+  background-color: white;
+  padding: 5px 15px;
+  border-radius: 8px;
+}
+
+.logoNav {
+  display: flex;
+  align-items: center;
+  color: #0b3d91;
+  font-weight: bold;
+  font-size: 20px;
+  user-select: none; /* prevent accidental text selection */
+}
+
+.logoNav img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px; /* spacing between each icon box */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-links li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #2054b3;
+  text-decoration: none;
+  min-width: 44px; /* square clickable area */
+  height: 44px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links li a:hover {
+  background-color: #e6e6e6;
+  color: #0b3d91;
+  transform: scale(1.1);
+}
+
+.nav-links li a svg,
+.nav-links li a i {
+  width: 25px;
+  height: 25px;
+  color: #0b3d91;
+}
+
+.nav-links li a span {
+  margin-left: 6px;
+  font-weight: 600;
+  color: #2054b3;
+  user-select: none;
+}

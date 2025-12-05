@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>User Profile</title>
+    <link rel="stylesheet" href="/css/profile.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+    <div class="profile-container">
+      <div class="profile-header">
+        <h1><%= user.fullname %></h1>
+      </div>
+
+      <div class="profile-sections">
+        <div class="profile-section">
+          <h2>Basic Information</h2>
+          <p><strong>Full Name:</strong> <%= user.fullname %></p>
+          <p><strong>Email:</strong> <%= user.email %></p>
+          <p><strong>Phone Number:</strong> <%= user.phoneNumber %></p>
+          <p><strong>Address:</strong> <%= user.address %></p>
+        </div>
+
+        <% if (user.isRecruiter) { %>
+        <div class="profile-section">
+          <h2>Recruiter Profile</h2>
+          <p>
+            <strong>Job Title:</strong> <%= user.recruiterProfile.jobTitle %>
+          </p>
+          <p>
+            <strong>Company Name:</strong> <%= user.recruiterProfile.companyName
+            %>
+          </p>
+          <p>
+            <strong>Job Description:</strong> <%=
+            user.recruiterProfile.jobDescription %>
+          </p>
+          <p>
+            <strong>Years of Experience:</strong> <%=
+            user.recruiterProfile.yearsOfExperience %>
+          </p>
+        </div>
+        <% } else { %>
+        <div class="profile-section">
+          <h2>Job Seeker Profile</h2>
+
+          <h3>Skills</h3>
+          <% if (user.skills && user.skills.length > 0) { %>
+          <ul>
+            <% user.skills.forEach(function(skill) { %>
+            <li><%= skill %></li>
+            <% }); %>
+          </ul>
+          <% } else { %>
+          <p>No skills listed.</p>
+          <% } %>
+
+          <h3>Education</h3>
+          <% if (user.education && user.education.length > 0) { %>
+          <ul>
+            <% user.education.forEach(function(edu) { %>
+            <li><%= edu %></li>
+            <% }); %>
+          </ul>
+          <% } else { %>
+          <p>No education listed.</p>
+          <% } %>
+
+          <h3>Experience</h3>
+          <% if (user.experience && user.experience.length > 0) { %>
+          <ul>
+            <% user.experience.forEach(function(exp) { %>
+            <li><%= exp %></li>
+            <% }); %>
+          </ul>
+          <% } else { %>
+          <p>No experience listed.</p>
+          <% } %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </body>
+</html>

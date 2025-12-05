@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #d9e1f1;
+}
+
+main.jobs-container {
+  padding: 40px;
+  max-width: 1000px;
+  margin: auto;
+  margin-top: 100px;
+}
+
+.jobs-container h1 {
+  text-align: center;
+  color: #192338;
+  margin-bottom: 30px;
+}
+
+.jobs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.job-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  transition: transform 0.2s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+}
+
+.job-card h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: #0b3d91;
+}
+
+.job-card p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.apply-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: #2054b3;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.apply-btn:hover {
+  background-color: #062e6f;
+  transform: scale(1.05);
+}

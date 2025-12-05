@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Result - Matching Jobs</title>
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/result.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+
+    <div class="container">
+      <% if (matchedJobs && matchedJobs.length > 0) { %>
+      <div class="job-list">
+        <% matchedJobs.forEach(job => { %>
+        <div class="job-card">
+          <div class="job-info">
+            <div>
+              <h2><%= job.jobtitle %></h2>
+              <p class="company"><%= job.jobcompany %></p>
+              <p class="description"><%= job.jobdescription %></p>
+            </div>
+            <div class="apply-button">
+              <a href="/apply/<%= job.title %>" class="btn">Apply</a>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <% } else { %>
+      <p>No matching jobs found for this CV.</p>
+      <% } %>
+
+      <div class="button-group">
+        <a href="/home" class="btn">Back to Home</a>
+      </div>
+    </div>
+  </body>
+</html>

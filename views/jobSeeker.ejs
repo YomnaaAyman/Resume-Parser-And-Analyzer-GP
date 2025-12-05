@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Job Listings - InsightMatch</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+    <main class="jobs-container">
+      <h1>Available Jobs</h1>
+      <div class="jobs-list">
+        <% if (jobs.length === 0) { %>
+        <p>No job listings available at the moment.</p>
+        <% } else { %> <% jobs.forEach(function(job) { %>
+        <div class="job-card">
+          <h2><%= job.jobTitle %></h2>
+          <p>Company: <%= job.companyName %></p>
+          <p>Location: <%= job.location || 'Remote' %></p>
+          <p>Experience Required: <%= job.yearsOfExperience %> years</p>
+          <a href="/jobs/<%= job._id %>" class="apply-btn">View Details</a>
+        </div>
+        <% }); %> <% } %>
+      </div>
+    </main>
+  </body>
+</html>

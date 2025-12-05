@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Home - Upload PDF</title>
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/upload.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+    <div class="container">
+      <img src="/images/LOGO3.png" alt="JobSeeking Logo" class="logo" />
+      <h1>Upload Your PDF</h1>
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="pdfFile" accept="application/pdf" required />
+        <button type="submit">Save</button>
+      </form>
+    </div>
+  </body>
+</html>
